@@ -12,27 +12,29 @@ source:
 
 build:
   noarch: python
-  number: 0
+  number: 1
   script: {{ PYTHON }} -m pip install . --no-deps -vv
 
 requirements:
   host:
-    - python >=3.6
+    - python {{ python_min }}
     - pip
   run:
-    - python >=3.6
+    - python >={{ python_min }}
     - databroker
     - h5py
     - numpy
 
 test:
+  requires:
+    - python {{ python_min }}
   imports:
     - suitcase
     - suitcase.hdf5
 
 about:
   home: https://github.com/bluesky/suitcase-core
-  license:  BSD-3-Clause
+  license: BSD-3-Clause
   license_file: LICENSE
   summary: Legacy HDF5 exporter used at NSLS-II ESM-1 and ESM-2
   dev_url: https://github.com/bluesky/suitcase-core
