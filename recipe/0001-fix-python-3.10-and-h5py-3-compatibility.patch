@@ -1,0 +1,51 @@
+Fix Python 3.10+ and h5py 3 compatibility
+
+- Import Mapping from collections.abc; the alias in collections was removed
+  in Python 3.10.
+- Open output files in append mode; h5py 3 changed the default mode from
+  "a" to "r", which breaks export.
+
+diff --git a/suitcase/hdf5.py b/suitcase/hdf5.py
+index f73ab89..0c16db4 100644
+--- a/suitcase/hdf5.py
++++ b/suitcase/hdf5.py
+@@ -6,7 +6,7 @@
+ # The full license is in the file LICENSE, distributed with this software.
+ #-------------------------------------------------------------------------
+ 
+-from collections import Mapping
++from collections.abc import Mapping
+ import numpy as np
+ import warnings
+ import h5py
+@@ -47,7 +47,7 @@ def export(headers, filename,
+     if isinstance(headers, Header):
+         headers = [headers]
+ 
+-    with h5py.File(filename) as f:
++    with h5py.File(filename, "a") as f:
+         for header in headers:
+             try:
+                 db = header.db
+diff --git a/suitcase/nexus.py b/suitcase/nexus.py
+index a39d059..d49db47 100644
+--- a/suitcase/nexus.py
++++ b/suitcase/nexus.py
+@@ -27,7 +27,7 @@ NeXus structure::
+ 
+ '''
+ 
+-from collections import Mapping
++from collections.abc import Mapping
+ import numpy as np
+ import warnings
+ import h5py
+@@ -89,7 +89,7 @@ def export(headers, filename,
+     """
+     if isinstance(headers, Header):
+         headers = [headers]
+-    with h5py.File(filename) as f:
++    with h5py.File(filename, "a") as f:
+         # :see: http://download.nexusformat.org/doc/html/classes/base_classes/NXroot.html
+         f.attrs['file_name'] = filename
+         f.attrs['file_time'] = str(datetime.datetime.now())
