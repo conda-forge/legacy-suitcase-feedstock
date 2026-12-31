@@ -1,0 +1,30 @@
+Import Mapping from collections.abc
+
+The alias in collections was removed in Python 3.10.
+
+diff --git a/suitcase/hdf5.py b/suitcase/hdf5.py
+index f73ab89..2cc6977 100644
+--- a/suitcase/hdf5.py
++++ b/suitcase/hdf5.py
+@@ -6,7 +6,7 @@
+ # The full license is in the file LICENSE, distributed with this software.
+ #-------------------------------------------------------------------------
+ 
+-from collections import Mapping
++from collections.abc import Mapping
+ import numpy as np
+ import warnings
+ import h5py
+diff --git a/suitcase/nexus.py b/suitcase/nexus.py
+index a39d059..25c116f 100644
+--- a/suitcase/nexus.py
++++ b/suitcase/nexus.py
+@@ -27,7 +27,7 @@ NeXus structure::
+ 
+ '''
+ 
+-from collections import Mapping
++from collections.abc import Mapping
+ import numpy as np
+ import warnings
+ import h5py

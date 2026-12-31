@@ -9,6 +9,9 @@ package:
 source:
   url: https://github.com/bluesky/suitcase-core/archive/v{{ version }}.tar.gz
   sha256: {{ sha256 }}
+  patches:
+    # collections.Mapping was removed in Python 3.10
+    - 0001-import-Mapping-from-collections.abc.patch
 
 build:
   noarch: python
@@ -19,6 +22,7 @@ requirements:
   host:
     - python {{ python_min }}
     - pip
+    - setuptools
   run:
     - python >={{ python_min }}
     - databroker
@@ -31,6 +35,7 @@ test:
   imports:
     - suitcase
     - suitcase.hdf5
+    - suitcase.nexus
 
 about:
   home: https://github.com/bluesky/suitcase-core
